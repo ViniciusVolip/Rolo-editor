@@ -1,0 +1,90 @@
+# Rolo Editor
+
+Editor de vídeo que roda no navegador e pode ser **instalado como app** no computador (Windows, macOS, Linux) e no celular (Android e iPhone). Nada é enviado para servidores: os vídeos ficam no seu aparelho.
+
+**Abrir o app:** https://viniciusvolip.github.io/rolo-editor/
+
+## Recursos
+
+**Montagem**
+- Linha do tempo com vários clipes de vídeo e foto, agulha central e zoom
+- Cortar (alças no início e no fim), dividir, excluir trechos, duplicar e reordenar
+- Congelar quadro (insere 2 s do quadro atual)
+- Desfazer e refazer ilimitados
+- Formatos 9:16, 16:9, 1:1 e 4:5
+
+**Imagem**
+- Velocidade de 0,25x a 4x (câmera lenta e acelerado, com o tom do áudio preservado)
+- 9 filtros: Vívido, Cinema, Quente, Frio, Retrô, Desbotado, P&B e Noir
+- Ajustes de brilho, contraste, saturação, temperatura e vinheta
+- 7 transições: esmaecer, flash, zoom, deslizar, subir, desfoque e giro
+- Enquadrar: zoom, girar 90°, espelhar, preencher ou mostrar inteiro
+- Movimento de câmera (efeito Ken Burns): aproximar, afastar e panorâmica
+
+**Texto**
+- 5 estilos (Clássico, Impacto, Legenda, Destaque, Manuscrito), cores e tamanho
+- 6 animações de entrada: surgir, esmaecer, subir, quicar, digitar e nenhuma
+- Arraste o texto direto na prévia, com guia de centro
+
+**Áudio**
+- Trilha de música com forma de onda, volume, fade de entrada e de saída
+- Narração gravada pelo microfone na posição da agulha
+- Volume e mudo por clipe
+
+**Exportação e projeto**
+- Exporta em 720p ou 1080p, a 24, 30 ou 60 fps (MP4 no Chrome/Edge/Safari, WebM no Firefox)
+- O projeto é salvo sozinho no aparelho e volta ao reabrir o app
+- Funciona offline depois da primeira abertura
+
+## Como instalar
+
+| Aparelho | Como fazer |
+|---|---|
+| Computador (Chrome ou Edge) | Abra o link e clique em **Instalar** no topo do app, ou no ícone de instalar na barra de endereço |
+| Android (Chrome) | Abra o link, toque em **Instalar** ou no menu ⋮ › **Instalar app** |
+| iPhone/iPad (Safari) | Abra o link, toque em **Compartilhar** › **Adicionar à Tela de Início** |
+
+## Atalhos no computador
+
+| Tecla | Ação |
+|---|---|
+| Espaço | Reproduzir / pausar |
+| S | Dividir na agulha |
+| Delete | Excluir item selecionado |
+| Ctrl+Z / Ctrl+Shift+Z | Desfazer / refazer |
+| Roda do mouse | Avançar ou voltar na linha do tempo |
+| Ctrl + roda | Zoom da linha do tempo |
+
+Também dá para arrastar vídeos, fotos e músicas direto para a janela.
+
+## Rodar localmente
+
+O app é um site estático, sem etapa de build:
+
+```bash
+git clone https://github.com/ViniciusVolip/rolo-editor.git
+cd rolo-editor
+python3 -m http.server 8000   # ou: npx serve
+```
+
+Abra http://localhost:8000.
+
+## Limitações conhecidas
+
+- A exportação acontece em tempo real: um vídeo de 1 minuto leva 1 minuto para exportar, com a tela aberta.
+- Filtros, ajustes e desfoque usam o `filter` do canvas. Funcionam no Chrome, Edge, Firefox e Safari 18 ou mais recente; em versões antigas do Safari o vídeo sai sem filtro.
+- No iPhone o volume por clipe pode ser ignorado pelo sistema.
+- Ainda não há: legendas automáticas, sobreposição de vídeo (picture-in-picture), chroma key, keyframes e reverso.
+
+## Estrutura
+
+```
+index.html            app completo (HTML, CSS e JavaScript)
+manifest.webmanifest  dados do app instalável
+sw.js                 service worker (cache offline)
+icons/                ícones do app
+```
+
+## Licença
+
+MIT
