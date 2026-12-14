@@ -13,6 +13,14 @@ Editor de vídeo que roda no navegador e pode ser **instalado como app** no comp
 - Desfazer e refazer ilimitados
 - Formatos 9:16, 16:9, 1:1 e 4:5
 
+**Sobreposição (várias camadas)**
+- Botão **Sobrepor**: coloca vídeos e fotos por cima do vídeo principal, como picture-in-picture
+- Camadas ilimitadas na linha do tempo; a de cima aparece na frente (arraste o item para cima ou para baixo para trocar de camada)
+- Na prévia: arraste para mover, puxe o quadrado laranja do canto para redimensionar (ou roda do mouse)
+- Tamanho, opacidade, rotação, cantos arredondados, borda, espelhar, tela cheia e esmaecer entrada/saída
+- Modos de mistura: Normal, Clarear, Multiplicar, Sobrepor, Luz suave e Diferença
+- Filtros, ajustes de cor, volume, dividir, cortar e duplicar também valem para as sobreposições
+
 **Imagem**
 - Velocidade de 0,25x a 4x (câmera lenta e acelerado, com o tom do áudio preservado)
 - 9 filtros: Vívido, Cinema, Quente, Frio, Retrô, Desbotado, P&B e Noir
@@ -74,7 +82,7 @@ Abra http://localhost:8000.
 - A exportação acontece em tempo real: um vídeo de 1 minuto leva 1 minuto para exportar, com a tela aberta.
 - Filtros, ajustes e desfoque usam o `filter` do canvas. Funcionam no Chrome, Edge, Firefox e Safari 18 ou mais recente; em versões antigas do Safari o vídeo sai sem filtro.
 - No iPhone o volume por clipe pode ser ignorado pelo sistema.
-- Ainda não há: legendas automáticas, sobreposição de vídeo (picture-in-picture), chroma key, keyframes e reverso.
+- Ainda não há: legendas automáticas, chroma key (fundo verde), keyframes e reverso.
 
 ## Estrutura
 
