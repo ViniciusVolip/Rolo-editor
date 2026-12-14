@@ -90,6 +90,10 @@ svg{display:block}
 .ovi{height:30px;background-color:var(--ov-bg);border:1px solid var(--ov);background-repeat:no-repeat;font-size:10.5px;font-weight:600;padding:2px 8px;white-space:nowrap;color:#e3eeff}
 .ovi.sel{border:2px solid var(--accent);z-index:2;touch-action:none;padding-left:18px;padding-right:18px}
 .ovi .tag{left:auto;right:4px}
+.lane-m{top:23px;height:64px;border-color:transparent}
+.lane.hot{border:2px solid var(--accent);background:rgba(255,181,71,.14);color:var(--accent)}
+.item.ghost{z-index:30;opacity:.85;box-shadow:0 8px 22px rgba(0,0,0,.55);pointer-events:none}
+.clip.sel{touch-action:none}
 .lane-o{height:30px;display:flex;align-items:center;padding-left:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .aud{top:124px;height:30px;background-color:var(--aud-bg);border:1px solid var(--aud);background-repeat:no-repeat;font-size:10.5px;font-weight:600;padding:2px 8px;white-space:nowrap;color:#d6fffa}
 .txt.sel,.aud.sel{border:2px solid var(--accent);z-index:2;touch-action:none;padding-left:18px;padding-right:18px}
@@ -609,6 +613,7 @@ tl.addEventListener('scroll', () => {
   cur = clamp(tl.scrollLeft/pps, 0, total()); lastSet = tl.scrollLeft; updateTime();
 }, {passive:true});
 
+let TLY = {OVT:92, LH:34, TT:126, nOv:1};
 function ovLanes(){ return Math.max(1, ...S.overlays.map(o => (o.layer || 0) + 1)); }
 const HANDLES = '<i class="h hl" data-h="l"></i><i class="h hr" data-h="r"></i>';
 function isSel(type, id){ return sel && sel.type === type && sel.id === id; }
@@ -617,7 +622,8 @@ function renderTL(){
   const L = segs(), T = L.length ? L[L.length-1].end : 0;
   let ext = T; S.texts.forEach(x => ext = Math.max(ext, x.start + x.dur)); S.audios.forEach(x => ext = Math.max(ext, x.start + x.dur)); S.overlays.forEach(x => ext = Math.max(ext, x.start + x.dur));
   ext = Math.max(ext, 1);
-  const nOv = ovLanes(), OVT = 92, LH = 34, TT = OVT + nOv*LH, AT = TT + 32;
+  const nOv = S.overlays.length ? ovLanes() + 1 : 1, OVT = 92, LH = 34, TT = OVT + nOv*LH, AT = TT + 32;
+  TLY = {OVT, LH, TT, nOv};
   tl.parentElement.style.height = Math.min(AT + 38, 300) + 'px'; inner.style.height = (AT + 36) + 'px';
   inner.style.width = (PAD*2 + ext*pps + 60) + 'px';
   let h = '';
@@ -627,7 +633,8 @@ function renderTL(){
     h += `<i class="tick${major ? ' mj' : ''}" style="left:${x}px"></i>`;
     if (major) h += `<span class="tl-lab" style="left:${x}px">${fmtR(s)}</span>`;
   }
-  for (let l = 0; l < nOv; l++) h += `<div class="lane lane-o" style="top:${OVT + (nOv - 1 - l)*LH}px;left:${PAD}px;width:${ext*pps}px">${S.overlays.some(o => (o.layer || 0) === l) ? '' : 'Sobreposição ' + (l + 1)}</div>`;
+  h += `<div class="lane lane-m" data-lane="main" style="left:${PAD - 4}px;width:${Math.max(T, 1)*pps + 8}px"></div>`;
+  for (let l = 0; l < nOv; l++) h += `<div class="lane lane-o" data-lane="${l}" style="top:${OVT + (nOv - 1 - l)*LH}px;left:${PAD}px;width:${ext*pps}px">${S.overlays.some(o => (o.layer || 0) === l) ? '' : `Camada ${l + 1} · arraste um vídeo para cá`}</div>`;
   h += `<div class="lane lane-t" style="top:${TT}px;left:${PAD}px;width:${ext*pps}px"></div><div class="lane lane-a" style="top:${AT}px;left:${PAD}px;width:${ext*pps}px"></div>`;
   for (const o of S.overlays){ const m = media[o.media]; if (!m) continue; const on = isSel('ov', o.id);
     const bg = m.kind === 'image' ? 'background-size:auto 100%;background-repeat:repeat-x;' : `background-size:${m.dur*pps}px 100%;background-position:${-o.in*pps}px 0;`;
@@ -878,7 +885,7 @@ inner.addEventListener('pointerdown', e => {
   const h = e.target.closest('[data-h]'), it = e.target.closest('.item');
   let mode, type, id, obj;
   if (it){ type = it.dataset.type; id = it.dataset.id; obj = findById(type, id);
-    if (obj){ if (h) mode = h.dataset.h; else if (it.classList.contains('sel') && type !== 'clip') mode = 'move'; } }
+    if (obj){ if (h) mode = h.dataset.h; else if (it.classList.contains('sel') || e.pointerType === 'mouse') mode = 'move'; } }
   if (!mode){
     if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('[data-act]')){
       e.preventDefault(); if (playing) pause();
@@ -886,14 +893,40 @@ inner.addEventListener('pointerdown', e => {
     }
     return;
   }
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
   e.preventDefault(); if (playing) pause();
-  drag = {type, id, mode, x0:e.clientX, y0:e.clientY, o:{...obj}, pushed:false};
-  inner.setPointerCapture(e.pointerId);
+  drag = {type, id, mode, x0:e.clientX, y0:e.clientY, o:{...obj}, pushed:false, started:false, pid:e.pointerId};
 });
+function dropTarget(clientY){
+  const y = clientY - inner.getBoundingClientRect().top;
+  if (y < TLY.OVT - 4) return {main:true};
+  if (y < TLY.TT - 2){ const idx = clamp(Math.floor((y - TLY.OVT)/TLY.LH), 0, TLY.nOv - 1); return {layer:TLY.nOv - 1 - idx}; }
+  return null;
+}
+function snapT(t){ const tol = 10/pps; if (Math.abs(t - cur) < tol) return cur; if (t < tol) return 0; const T = total(); if (Math.abs(t - T) < tol) return T; return t; }
+function insertIndex(list, center){ let acc = 0, idx = 0; for (const c of list){ const d = clipDur(c); if (acc + d/2 < center) idx++; acc += d; } return idx; }
+function markTarget(tgt){
+  inner.querySelectorAll('.lane.hot').forEach(x => x.classList.remove('hot'));
+  if (!tgt) return;
+  const el = inner.querySelector(tgt.main ? '.lane[data-lane="main"]' : `.lane[data-lane="${tgt.layer}"]`); if (el) el.classList.add('hot');
+}
 inner.addEventListener('pointermove', e => {
   if (pan){ const dx = e.clientX - pan.x0; if (!pan.moved && Math.abs(dx) > 3){ pan.moved = true; inner.classList.add('panning'); try { inner.setPointerCapture(pan.pid); } catch(err){} } if (pan.moved) tl.scrollLeft = pan.s0 - dx; return; }
   if (!drag) return;
-  const d = (e.clientX - drag.x0)/pps; if (!drag.pushed && Math.abs(e.clientX - drag.x0) < 3 && Math.abs(e.clientY - drag.y0) < 6) return;
+  const d = (e.clientX - drag.x0)/pps;
+  if (!drag.started){
+    if (Math.abs(e.clientX - drag.x0) < 4 && Math.abs(e.clientY - drag.y0) < 6) return;
+    drag.started = true; try { inner.setPointerCapture(drag.pid); } catch(err){}
+    if (drag.mode === 'move' && (drag.type === 'clip' || drag.type === 'ov')){
+      if (!isSel(drag.type, drag.id)){ sel = {type:drag.type, id:drag.id}; renderTL(); renderToolbar(); }
+      drag.ghost = true; drag.el = inner.querySelector(`.item[data-id="${drag.id}"]`);
+      if (drag.el){ drag.left0 = parseFloat(drag.el.style.left); drag.el.classList.add('ghost'); }
+    }
+  }
+  if (drag.ghost){
+    if (drag.el) drag.el.style.transform = `translate(${e.clientX - drag.x0}px, ${e.clientY - drag.y0}px)`;
+    markTarget(dropTarget(e.clientY)); return;
+  }
   if (!drag.pushed){ pushUndo(); drag.pushed = true; }
   const it = findById(drag.type, drag.id), o = drag.o; if (!it) return;
   if (drag.type === 'clip'){ const m = media[it.media], max = m.kind === 'image' ? 60 : m.dur;
@@ -901,14 +934,45 @@ inner.addEventListener('pointermove', e => {
   else if (drag.type === 'text'){
     if (drag.mode === 'l'){ const s = clamp(o.start + d, 0, o.start + o.dur - MIN); it.start = s; it.dur = o.start + o.dur - s; }
     else if (drag.mode === 'r') it.dur = Math.max(MIN, o.dur + d); else it.start = Math.max(0, o.start + d);
-  } else { const m = media[it.media];
-    if (drag.mode === 'l'){ const nd = clamp(d, Math.max(-o.in, -o.start), o.dur - MIN); it.start = o.start + nd; it.in = o.in + nd; it.dur = o.dur - nd; }
-    else if (drag.mode === 'r') it.dur = clamp(o.dur + d, MIN, m.dur - o.in); else it.start = Math.max(0, o.start + d);
+  } else { const m = media[it.media], max = m.kind === 'image' ? 600 : m.dur;
+    if (drag.mode === 'l'){ const nd = clamp(d, Math.max(m.kind === 'image' ? -o.start : -o.in, -o.start), o.dur - MIN); it.start = o.start + nd; if (m.kind !== 'image') it.in = o.in + nd; it.dur = o.dur - nd; }
+    else if (drag.mode === 'r') it.dur = clamp(o.dur + d, MIN, max - (m.kind === 'image' ? 0 : o.in)); else it.start = Math.max(0, o.start + d);
   }
-  if (drag.type === 'ov' && drag.mode === 'move') it.layer = clamp((o.layer || 0) - Math.round((e.clientY - drag.y0)/34), 0, Math.max(...S.overlays.filter(x => x !== it).map(x => (x.layer || 0) + 1), 0));
   cur = clamp(cur, 0, total()); renderTL(); updateTime();
 });
-const endDrag = () => { if (drag && drag.pushed) suppress = true; drag = null; if (pan){ if (pan.moved) suppress = true; pan = null; inner.classList.remove('panning'); } };
+function applyDrop(e){
+  const it = findById(drag.type, drag.id), tgt = dropTarget(e.clientY);
+  if (!it || !tgt || drag.left0 == null) return renderTL();
+  const startT = snapT(Math.max(0, (drag.left0 + e.clientX - drag.x0 - PAD)/pps));
+  const m = media[it.media];
+  if (drag.type === 'clip'){
+    if (tgt.main){
+      const L2 = S.clips.filter(c => c !== it), idx = insertIndex(L2, startT + clipDur(it)/2);
+      const next = [...L2.slice(0, idx), it, ...L2.slice(idx)];
+      if (next.every((c, i) => c === S.clips[i])) return renderTL();
+      pushUndo(); S.clips = next;
+      cur = segs().find(o => o.clip === it).start + .001; renderAll(); return toast('Clipe reposicionado');
+    }
+    pushUndo();
+    const o = {id:nid('o'), media:it.media, start:startT, in:m.kind === 'image' ? 0 : it.in, dur:it.out - it.in, x:.5, y:.5, scale:.6, rot:0, opacity:1, blend:'source-over', volume:it.volume ?? 1, filter:it.filter || 'none', adj:{...(it.adj || {})}, full:false, flip:!!it.flip, radius:0, border:false, fade:false, layer:tgt.layer};
+    S.clips.splice(S.clips.indexOf(it), 1); S.overlays.push(o); sel = {type:'ov', id:o.id};
+    cur = clamp(startT + .01, 0, total()); renderAll(); return toast(`Vídeo sobreposto na camada ${tgt.layer + 1}. Arraste na prévia para posicionar.`);
+  }
+  if (tgt.main){
+    pushUndo();
+    const c = Object.assign(newClip(m, m.kind === 'image' ? it.dur : it.in + it.dur), {in:m.kind === 'image' ? 0 : it.in, volume:it.volume ?? 1, filter:it.filter || 'none', adj:{...(it.adj || {})}, flip:!!it.flip, motion:'none'});
+    const idx = insertIndex(S.clips, startT + it.dur/2);
+    S.overlays.splice(S.overlays.indexOf(it), 1); S.clips.splice(idx, 0, c); sel = {type:'clip', id:c.id};
+    cur = segs().find(o => o.clip === c).start + .001; renderAll(); return toast('Movido para a faixa principal');
+  }
+  if (Math.abs(startT - it.start) < 1e-3 && tgt.layer === (it.layer || 0)) return renderTL();
+  pushUndo(); it.start = startT; it.layer = tgt.layer; renderAll(); toast(`Camada ${tgt.layer + 1}`);
+}
+const endDrag = e => {
+  if (drag){ if (drag.ghost){ suppress = true; if (e.type === 'pointerup') applyDrop(e); else renderTL(); } else if (drag.pushed) suppress = true; }
+  drag = null;
+  if (pan){ if (pan.moved) suppress = true; pan = null; inner.classList.remove('panning'); }
+};
 inner.addEventListener('pointerup', endDrag); inner.addEventListener('pointercancel', endDrag);
 inner.addEventListener('click', e => {
   if (suppress){ suppress = false; return; }

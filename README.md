@@ -14,7 +14,9 @@ Editor de vídeo que roda no navegador e pode ser **instalado como app** no comp
 - Formatos 9:16, 16:9, 1:1 e 4:5
 
 **Sobreposição (várias camadas)**
-- Botão **Sobrepor**: coloca vídeos e fotos por cima do vídeo principal, como picture-in-picture
+- Arraste um vídeo da faixa principal para uma camada de sobreposição (e de volta), como no MAGIX e no CapCut; a camada de destino acende em laranja
+- Botão **Sobrepor**: importa vídeos e fotos direto em uma camada, como picture-in-picture
+- Arraste clipes na faixa principal para mudar a ordem
 - Camadas ilimitadas na linha do tempo; a de cima aparece na frente (arraste o item para cima ou para baixo para trocar de camada)
 - Na prévia: arraste para mover, puxe o quadrado laranja do canto para redimensionar (ou roda do mouse)
 - Tamanho, opacidade, rotação, cantos arredondados, borda, espelhar, tela cheia e esmaecer entrada/saída
