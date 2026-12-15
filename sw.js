@@ -1,5 +1,5 @@
 // Rolo Editor — service worker: funciona offline depois da primeira visita.
-const V = 'rolo-v5';
+const V = 'rolo-v6';
 const FONTS = 'rolo-fonts-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 

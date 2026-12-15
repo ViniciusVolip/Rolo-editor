@@ -143,6 +143,61 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .hold{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;overflow:hidden;pointer-events:none}
 @media (min-width:900px){.app{max-width:1280px}.tlwrap{margin:0}.bar>:first-child{margin-left:auto}.bar>:last-child{margin-right:auto}.sh-panel{max-width:620px}.hint{left:auto;max-width:460px}}
 .dropzone{position:fixed;inset:12px;z-index:60;border:2px dashed var(--accent);border-radius:16px;background:rgba(17,18,21,.82);display:grid;place-items:center;font-weight:700;font-size:18px;pointer-events:none}
+
+/* ---------- desktop (estilo editor profissional) ---------- */
+.lib,.insp{display:none;flex-direction:column;min-height:0;min-width:0;background:var(--panel)}
+body.desk .lib,body.desk .insp{display:flex}
+body.desk .app{max-width:none;margin:0;padding-left:0;padding-right:0;display:grid;grid-template-columns:clamp(250px,22vw,330px) minmax(0,1fr) clamp(270px,23vw,350px);grid-template-rows:50px minmax(0,1fr) 46px auto auto;grid-template-areas:"top top top" "lib prev insp" "lib trans insp" "bar bar bar" "tl tl tl"}
+body.desk .top{grid-area:top;height:50px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+body.desk .lib{grid-area:lib;border-right:1px solid var(--line)}
+body.desk .insp{grid-area:insp;border-left:1px solid var(--line)}
+body.desk .preview{grid-area:prev;background:var(--bg)}
+body.desk .transport{grid-area:trans;padding:0 14px;border-top:1px solid var(--line)}
+body.desk .bar{grid-area:bar;min-height:0;padding:4px 8px;border-top:1px solid var(--line);gap:2px;background:var(--panel)}
+body.desk .bar>:first-child,body.desk .bar>:last-child{margin:0}
+body.desk .tool{flex-direction:row;height:32px;min-width:0;padding:0 10px;gap:6px;font-size:12px}
+body.desk .tool svg{width:17px;height:17px}
+body.desk .tool.back{display:none}
+body.desk .tlwrap{grid-area:tl;margin:0}
+body.desk .playhead{display:none}
+body.desk .hint{left:auto;right:12px;top:12px;max-width:440px}
+#ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--fg);z-index:9;pointer-events:none}
+#ph::before{content:"";position:absolute;top:0;left:-5px;width:12px;height:9px;background:var(--fg);clip-path:polygon(0 0,100% 0,50% 100%)}
+.heads{position:absolute;top:0;width:118px;height:100%;z-index:8;background:var(--panel);border-right:1px solid var(--line);pointer-events:none}
+.heads span{position:absolute;left:10px;right:6px;display:flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lib-tabs,.insp-tabs{display:flex;flex-wrap:wrap;gap:2px;padding:8px;border-bottom:1px solid var(--line)}
+.lib-tabs button,.insp-tabs button{height:30px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.lib-tabs button:hover,.insp-tabs button:hover{color:var(--fg)}
+.lib-tabs button.on,.insp-tabs button.on{background:var(--raised);color:var(--fg)}
+.lib-body,.insp-body{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:14px}
+.insp-title{padding:12px 12px 0;font-weight:800;font-size:13px;font-stretch:110%;display:flex;justify-content:space-between;gap:8px}
+.insp-title span{color:var(--muted);font-weight:600;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.insp [data-close]{display:none}
+.insp .chips{flex-wrap:wrap;overflow:visible}
+.lib-tabs button,.insp-tabs button{padding:0 8px;font-size:11.5px}
+.insp .sh-head h3{font-size:14px}
+.insp .ratios{grid-template-columns:repeat(2,1fr)}
+.insp .row .lbl{width:84px}
+.lib-note{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.card{position:relative;aspect-ratio:16/11;border-radius:8px;border:1px solid var(--line);background-color:var(--raised);background-size:auto 100%;background-position:0 0;background-repeat:no-repeat;cursor:grab;overflow:hidden;touch-action:none}
+.card:hover{border-color:var(--muted)}
+.card b{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font-size:10.5px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .cd{position:absolute;right:4px;top:4px;font-family:var(--mono);font-size:9.5px;background:rgba(0,0,0,.65);color:#fff;padding:1px 4px;border-radius:3px}
+.card .add,.card .rm{position:absolute;top:4px;width:22px;height:22px;border-radius:6px;font-weight:800;display:none;place-items:center;font-size:14px;line-height:1}
+.card .add{left:4px;background:var(--accent);color:var(--accent-ink)}
+.card .rm{left:30px;background:rgba(0,0,0,.7);color:#fff}
+.card:hover .add,.card:hover .rm{display:grid}
+.arow{position:relative;display:flex;align-items:center;gap:8px;height:46px;border:1px solid var(--aud);border-radius:8px;padding:0 8px 0 34px;background-color:var(--aud-bg);background-size:auto 100%;background-repeat:no-repeat;cursor:grab;font-size:11.5px;font-weight:600;color:#d6fffa;touch-action:none}
+.arow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .add{position:absolute;left:6px;top:11px;width:22px;height:22px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center}
+.tcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tcard{height:66px;border-radius:8px;border:1px solid var(--line);background:#2b2f37;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--muted);background-size:cover;background-position:center}
+.tcard:hover{border-color:var(--accent);color:var(--fg)}
+.tcard i{font-style:normal;font-size:19px;color:#fff;line-height:1}
+.tcard.on{border:2px solid var(--accent);color:var(--fg)}
+.lib-ghost{position:fixed;left:0;top:0;width:110px;pointer-events:none;z-index:90;opacity:.9;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .fchip{flex:none;width:74px;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:10.5px;color:var(--muted)}
@@ -172,6 +227,15 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <button class="btn primary" id="b-export">Exportar</button>
   </header>
 
+  <aside class="lib" id="lib" aria-label="Biblioteca">
+    <nav class="lib-tabs" id="libTabs"><button data-lt="media" class="on">Mídia</button><button data-lt="audio">Áudio</button><button data-lt="text">Texto</button><button data-lt="filter">Filtros</button><button data-lt="trans">Transições</button></nav>
+    <div class="lib-body" id="libBody"></div>
+  </aside>
+  <aside class="insp" id="insp" aria-label="Propriedades">
+    <div class="insp-title" id="inspTitle">Projeto</div>
+    <nav class="insp-tabs" id="inspTabs" hidden></nav>
+    <div class="insp-body" id="inspBody"></div>
+  </aside>
   <section class="preview" id="preview">
     <canvas id="cv" width="720" height="1280"></canvas>
     <div class="empty" id="empty" hidden>
@@ -204,6 +268,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <input type="file" id="fileIn" accept="video/*,image/*" multiple hidden>
 <input type="file" id="audIn" accept="audio/*" hidden>
 <input type="file" id="ovIn" accept="video/*,image/*" multiple hidden>
+<input type="file" id="libIn" accept="video/*,image/*,audio/*" multiple hidden>
 <div class="hold" id="hold"></div>
 <div class="dropzone" id="drop" hidden>Solte vídeos, fotos ou músicas aqui</div>
 
@@ -215,7 +280,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const RATIOS = {'9:16':[720,1280],'16:9':[1280,720],'1:1':[720,720],'4:5':[720,900]};
-let QUAL = 1;
+let QUAL = 1, DESK = false;
 const MIN = 0.2;
 const S = {ratio:'9:16', clips:[], texts:[], audios:[], overlays:[]};
 const media = {};
@@ -605,8 +670,17 @@ function loop(ts){
 }
 
 /* ---------- linha do tempo ---------- */
-function setScroll(){ const x = cur*pps; if (Math.abs(tl.scrollLeft - x) > .5) tl.scrollLeft = x; lastSet = tl.scrollLeft; }
+function setScroll(){
+  if (DESK){
+    const x = PAD + cur*pps, ph = document.getElementById('ph'); if (ph) ph.style.left = x + 'px';
+    if ((playing || exporting) && (x > tl.scrollLeft + tl.clientWidth - 60 || x < tl.scrollLeft + PAD)) tl.scrollLeft = x - PAD - 20;
+    lastSet = tl.scrollLeft; return;
+  }
+  const x = cur*pps; if (Math.abs(tl.scrollLeft - x) > .5) tl.scrollLeft = x; lastSet = tl.scrollLeft;
+}
+function seekX(cx){ if (playing) pause(); cur = clamp((cx - inner.getBoundingClientRect().left - PAD)/pps, 0, total()); setScroll(); updateTime(); }
 tl.addEventListener('scroll', () => {
+  if (DESK){ const hd = document.getElementById('heads'); if (hd) hd.style.left = tl.scrollLeft + 'px'; lastSet = tl.scrollLeft; return; }
   if (Math.abs(tl.scrollLeft - lastSet) <= 1) return;
   if (exporting) { setScroll(); return; }
   if (playing) pause();
@@ -618,14 +692,14 @@ function ovLanes(){ return Math.max(1, ...S.overlays.map(o => (o.layer || 0) + 1
 const HANDLES = '<i class="h hl" data-h="l"></i><i class="h hr" data-h="r"></i>';
 function isSel(type, id){ return sel && sel.type === type && sel.id === id; }
 function renderTL(){
-  PAD = tl.clientWidth/2;
+  PAD = DESK ? 130 : tl.clientWidth/2;
   const L = segs(), T = L.length ? L[L.length-1].end : 0;
   let ext = T; S.texts.forEach(x => ext = Math.max(ext, x.start + x.dur)); S.audios.forEach(x => ext = Math.max(ext, x.start + x.dur)); S.overlays.forEach(x => ext = Math.max(ext, x.start + x.dur));
   ext = Math.max(ext, 1);
   const nOv = S.overlays.length ? ovLanes() + 1 : 1, OVT = 92, LH = 34, TT = OVT + nOv*LH, AT = TT + 32;
   TLY = {OVT, LH, TT, nOv};
-  tl.parentElement.style.height = Math.min(AT + 38, 300) + 'px'; inner.style.height = (AT + 36) + 'px';
-  inner.style.width = (PAD*2 + ext*pps + 60) + 'px';
+  tl.parentElement.style.height = Math.max(DESK ? 230 : 0, Math.min(AT + 38, DESK ? 420 : 300)) + 'px'; inner.style.height = (AT + 36) + 'px';
+  inner.style.width = (DESK ? PAD + ext*pps + Math.max(240, tl.clientWidth*.45) : PAD*2 + ext*pps + 60) + 'px';
   let h = '';
   const step = pps >= 90 ? 1 : pps >= 40 ? 2 : 5, minor = step === 1 ? .5 : step === 2 ? 1 : 1;
   for (let s = 0; s <= ext + 1e-6; s = Math.round((s + minor)*100)/100){
@@ -635,7 +709,7 @@ function renderTL(){
   }
   h += `<div class="lane lane-m" data-lane="main" style="left:${PAD - 4}px;width:${Math.max(T, 1)*pps + 8}px"></div>`;
   for (let l = 0; l < nOv; l++) h += `<div class="lane lane-o" data-lane="${l}" style="top:${OVT + (nOv - 1 - l)*LH}px;left:${PAD}px;width:${ext*pps}px">${S.overlays.some(o => (o.layer || 0) === l) ? '' : `Camada ${l + 1} · arraste um vídeo para cá`}</div>`;
-  h += `<div class="lane lane-t" style="top:${TT}px;left:${PAD}px;width:${ext*pps}px"></div><div class="lane lane-a" style="top:${AT}px;left:${PAD}px;width:${ext*pps}px"></div>`;
+  h += `<div class="lane lane-t" style="top:${TT}px;left:${PAD}px;width:${ext*pps}px"></div><div class="lane lane-a" data-lane="audio" style="top:${AT}px;left:${PAD}px;width:${ext*pps}px"></div>`;
   for (const o of S.overlays){ const m = media[o.media]; if (!m) continue; const on = isSel('ov', o.id);
     const bg = m.kind === 'image' ? 'background-size:auto 100%;background-repeat:repeat-x;' : `background-size:${m.dur*pps}px 100%;background-position:${-o.in*pps}px 0;`;
     h += `<div class="item ovi m-${m.id}${on ? ' sel' : ''}" data-type="ov" data-id="${o.id}" style="top:${OVT + (nOv - 1 - (o.layer || 0))*LH}px;left:${PAD + o.start*pps}px;width:${Math.max(8, o.dur*pps - 1)}px;${bg}">${on ? HANDLES : ''}<span class="tag">${o.dur.toFixed(1)}s</span></div>`; }
@@ -649,6 +723,11 @@ function renderTL(){
     h += `<div class="item txt${on ? ' sel' : ''}" data-type="text" data-id="${tx.id}" style="top:${TT}px;left:${PAD + tx.start*pps}px;width:${Math.max(8, tx.dur*pps - 1)}px">${on ? HANDLES : ''}<span>${esc(tx.text || ' ')}</span></div>`; }
   for (const a of S.audios){ const m = media[a.media]; if (!m) continue; const on = isSel('audio', a.id);
     h += `<div class="item aud m-${m.id}${on ? ' sel' : ''}" data-type="audio" data-id="${a.id}" style="top:${AT}px;left:${PAD + a.start*pps}px;width:${Math.max(8, a.dur*pps - 1)}px;background-size:${m.dur*pps}px 100%;background-position:${-a.in*pps}px 0">${on ? HANDLES : ''}♪ ${esc(m.name)}</div>`; }
+  if (DESK){
+    h += `<div class="heads" id="heads" style="left:${tl.scrollLeft}px"><span style="top:26px;height:58px">Principal</span>`;
+    for (let l = 0; l < nOv; l++) h += `<span style="top:${OVT + (nOv - 1 - l)*LH}px;height:30px">Camada ${l + 1}</span>`;
+    h += `<span style="top:${TT}px;height:26px">Texto</span><span style="top:${AT}px;height:30px">Áudio</span></div><i id="ph" style="left:${PAD + cur*pps}px"></i>`;
+  }
   inner.innerHTML = h;
   setScroll();
 }
@@ -793,17 +872,19 @@ const TOOLS = {
 };
 function renderToolbar(){
   const it = findSel(); if (sel && !it) sel = null;
+  renderInspector();
   const defs = TOOLS[sel ? sel.type : 'none'];
   bar.innerHTML = defs.filter(d => !d[3] || d[3](it)).map(([a, label, icon]) => {
     if (a === 'fit') label = it.fit === 'contain' ? 'Preencher' : 'Ajustar';
     return `<button class="tool${a === 'del' ? ' danger' : ''}${a === 'back' ? ' back' : ''}" data-act="${a}" aria-label="${label}">${icon}<span>${label}</span></button>`;
   }).join('');
 }
-function renderAll(){ renderTL(); renderToolbar(); updateTime(); updUndo(); $('#empty').hidden = S.clips.length > 0; $('#b-ratio').textContent = S.ratio; }
+function renderAll(){ renderTL(); renderToolbar(); renderLib(); updateTime(); updUndo(); $('#empty').hidden = S.clips.length > 0; $('#b-ratio').textContent = S.ratio; }
 
 function act(a){
   if (exporting) return;
   const it = findSel();
+  if (DESK) markInspTab(a);
   switch (a){
     case 'back': select(null); break;
     case 'add': pause(); $('#fileIn').click(); break;
@@ -871,14 +952,14 @@ function del(){
   const arr = S[LIST[sel.type]]; arr.splice(arr.indexOf(it), 1); sel = null;
   cur = clamp(cur, 0, total()); renderAll();
 }
-function addText(){
+function addText(style){
   pushUndo(); const T = total(), start = T ? Math.min(cur, Math.max(0, T - .5)) : 0;
-  const tx = {id:nid('t'), text:'Seu texto aqui', style:'classico', start, dur:T ? Math.min(3, Math.max(1, T - start)) : 3, x:.5, y:.5, size:.07, color:'#ffffff'};
+  const tx = {id:nid('t'), text:'Seu texto aqui', style:typeof style === 'string' && PRESETS[style] ? style : 'classico', start, dur:T ? Math.min(3, Math.max(1, T - start)) : 3, x:.5, y:.5, size:.07, color:'#ffffff'};
   S.texts.push(tx); sel = {type:'text', id:tx.id}; if (cur < start || cur >= start + tx.dur) cur = start + .01; renderAll(); openTextEditor(true);
 }
 
 /* ---------- arrastar na linha do tempo ---------- */
-let drag = null, suppress = false, pan = null, lastPtr = 'mouse';
+let drag = null, suppress = false, pan = null, lastPtr = 'mouse', scrub = false;
 inner.addEventListener('pointerdown', e => {
   lastPtr = e.pointerType;
   if (exporting) return;
@@ -889,6 +970,7 @@ inner.addEventListener('pointerdown', e => {
   if (!mode){
     if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('[data-act]')){
       e.preventDefault(); if (playing) pause();
+      if (DESK){ scrub = true; seekX(e.clientX); try { inner.setPointerCapture(e.pointerId); } catch(err){} return; }
       pan = {x0:e.clientX, s0:tl.scrollLeft, moved:false, pid:e.pointerId};
     }
     return;
@@ -908,9 +990,10 @@ function insertIndex(list, center){ let acc = 0, idx = 0; for (const c of list){
 function markTarget(tgt){
   inner.querySelectorAll('.lane.hot').forEach(x => x.classList.remove('hot'));
   if (!tgt) return;
-  const el = inner.querySelector(tgt.main ? '.lane[data-lane="main"]' : `.lane[data-lane="${tgt.layer}"]`); if (el) el.classList.add('hot');
+  const el = inner.querySelector(tgt.main ? '.lane[data-lane="main"]' : tgt.audio ? '.lane[data-lane="audio"]' : `.lane[data-lane="${tgt.layer}"]`); if (el) el.classList.add('hot');
 }
 inner.addEventListener('pointermove', e => {
+  if (scrub){ seekX(e.clientX); return; }
   if (pan){ const dx = e.clientX - pan.x0; if (!pan.moved && Math.abs(dx) > 3){ pan.moved = true; inner.classList.add('panning'); try { inner.setPointerCapture(pan.pid); } catch(err){} } if (pan.moved) tl.scrollLeft = pan.s0 - dx; return; }
   if (!drag) return;
   const d = (e.clientX - drag.x0)/pps;
@@ -969,6 +1052,7 @@ function applyDrop(e){
   pushUndo(); it.start = startT; it.layer = tgt.layer; renderAll(); toast(`Camada ${tgt.layer + 1}`);
 }
 const endDrag = e => {
+  scrub = false;
   if (drag){ if (drag.ghost){ suppress = true; if (e.type === 'pointerup') applyDrop(e); else renderTL(); } else if (drag.pushed) suppress = true; }
   drag = null;
   if (pan){ if (pan.moved) suppress = true; pan = null; inner.classList.remove('panning'); }
@@ -1034,8 +1118,10 @@ let wheelPushed = false, wheelT = 0;
 cv.addEventListener('pointerup', endP); cv.addEventListener('pointercancel', endP);
 
 /* ---------- painéis ---------- */
-let sheetClosable = true, onSheetClose = null;
+let sheetClosable = true, onSheetClose = null, inlineClose = null;
+function closeInline(){ const f = inlineClose; inlineClose = null; if (f) f(); }
 function openSheet(html, mount, opts = {}){
+  if (DESK && opts.light){ closeInline(); const body = $('#inspBody'); body.innerHTML = html; inlineClose = opts.onClose || null; if (mount) mount(body); return; }
   const sh = $('#sheet'); sh.classList.toggle('light', !!opts.light); sheetClosable = opts.closable !== false; onSheetClose = opts.onClose || null;
   $('#shp').innerHTML = html; sh.hidden = false; if (mount) mount($('#shp'));
 }
@@ -1348,6 +1434,8 @@ document.addEventListener('keydown', e => {
   if (e.target.matches('textarea,input') || exporting) return;
   if (e.code === 'Space'){ e.preventDefault(); playing ? pause() : play(); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && sel){ e.preventDefault(); del(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b'){ e.preventDefault(); split(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd'){ e.preventDefault(); if (sel) dup(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); }
   else if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey) split();
 });
@@ -1441,14 +1529,15 @@ function saveMedia(m){
   const rec = m.kind === 'demo' ? {kind:'demo', name:m.name, dur:m.dur, scene:m.scene} : m.file ? {kind:m.kind, name:m.name, blob:m.file, fname:m.file.name || m.name, type:m.file.type} : null;
   if (rec) idb('media', 'readwrite', st => st.put(rec, m.id)).catch(() => {});
 }
-let lastSaved = '', restoring = true;
+let lastSaved = '', lastLib = '', restoring = true;
 async function saveProject(){ if (restoring) return; const s = snap(); if (s === lastSaved) return; lastSaved = s; try { await idb('kv', 'readwrite', st => st.put(s, 'project')); } catch(e){} }
-setInterval(saveProject, 2500);
+setInterval(() => { saveProject(); if (restoring) return; const lib = JSON.stringify(Object.keys(media)); if (lib !== lastLib){ lastLib = lib; idb('kv', 'readwrite', st => st.put(lib, 'library')).catch(() => {}); } }, 2500);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveProject(); });
 async function restoreProject(){
   const s = await idb('kv', 'readonly', st => st.get('project'));
   if (!s) return false;
   const st = JSON.parse(s); st.overlays = st.overlays || []; const ids = new Set([...st.clips, ...st.audios, ...st.overlays].map(x => x.media));
+  try { const lib = await idb('kv', 'readonly', x => x.get('library')); if (lib) JSON.parse(lib).forEach(id => ids.add(id)); } catch(e){}
   const keys = await idb('media', 'readonly', x => x.getAllKeys());
   for (const k of keys) if (!ids.has(k)) idb('media', 'readwrite', x => x.delete(k)).catch(() => {});
   for (const id of ids){
@@ -1463,6 +1552,126 @@ async function restoreProject(){
 }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){}
 bar.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)){ bar.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
+
+/* ---------- desktop: biblioteca, inspetor e layout ---------- */
+const TEXT_SAMPLE = {classico:'font:800 20px Archivo,sans-serif;-webkit-text-stroke:1px #000', impacto:'font:22px Anton,Impact,sans-serif', legenda:'font:600 15px Archivo,sans-serif;background:rgba(0,0,0,.7);padding:2px 6px;border-radius:4px', destaque:'font:800 15px Archivo,sans-serif;background:#ffb547;color:#16120a;padding:2px 6px;border-radius:4px', script:'font:18px Pacifico,cursive'};
+const TRANS_ICON = {none:'∅', fade:'◐', flash:'✦', zoom:'⤢', slide:'⇢', slideup:'⇡', blur:'◌', spin:'↻'};
+let libTab = 'media', inspKey = null;
+function visualTarget(){ const c = findSel(); if (c && (sel.type === 'clip' || sel.type === 'ov')) return c; const s = segAt(cur); return s ? s.clip : null; }
+function clipTarget(){ const c = findSel(); if (c && sel.type === 'clip') return c; const s = segAt(cur); return s ? s.clip : null; }
+function inUse(id){ return S.clips.some(c => c.media === id) || S.overlays.some(o => o.media === id) || S.audios.some(a => a.media === id); }
+function renderLib(){
+  if (!DESK) return;
+  const body = $('#libBody'); let h = '';
+  $('#libTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.lt === libTab));
+  if (libTab === 'media'){
+    const list = Object.values(media).filter(m => m.kind !== 'audio');
+    h += `<div class="btnrow"><button class="btn primary" data-lib="import">Importar mídia</button></div>`;
+    h += `<p class="lib-note">Arraste para a faixa Principal ou para uma Camada da linha do tempo. O <b>+</b> coloca na agulha.</p>`;
+    h += `<div class="cards">${list.map(m => `<div class="card m-${m.id}" data-mid="${m.id}" title="${esc(m.name)}"><button class="add" data-add="${m.id}" aria-label="Adicionar à linha do tempo">+</button>${inUse(m.id) ? '' : `<button class="rm" data-rm="${m.id}" aria-label="Remover da biblioteca">×</button>`}<span class="cd">${m.kind === 'image' ? 'Foto' : fmtR(Math.round(m.dur))}</span><b>${esc(m.name)}</b></div>`).join('')}</div>`;
+    if (!list.length) h += `<p class="lib-note">Nenhuma mídia ainda. Importe vídeos e fotos ou arraste arquivos para a janela.</p>`;
+  } else if (libTab === 'audio'){
+    const list = Object.values(media).filter(m => m.kind === 'audio');
+    h += `<div class="btnrow"><button class="btn primary" data-lib="import">Importar música</button><button class="btn ghost" data-act="voice">Gravar narração</button></div>`;
+    h += `<p class="lib-note">Arraste para a faixa de Áudio ou use o <b>+</b> para colocar na agulha.</p>`;
+    h += list.map(m => `<div class="arow m-${m.id}" data-mid="${m.id}"><button class="add" data-add="${m.id}" aria-label="Adicionar">+</button><b>♪ ${esc(m.name)}</b><span class="mono">${fmtR(Math.round(m.dur))}</span></div>`).join('');
+  } else if (libTab === 'text'){
+    h += `<p class="lib-note">Clique em um estilo para criar um texto na posição da agulha.</p><div class="tcards">${Object.entries(PRESETS).map(([k,p]) => `<button class="tcard" data-txt="${k}"><i style="${TEXT_SAMPLE[k]}">${k === 'impacto' ? 'AA' : 'Aa'}</i>${p.label}</button>`).join('')}</div>`;
+  } else if (libTab === 'filter'){
+    const c = visualTarget();
+    if (!c) h += `<p class="lib-note">Selecione um clipe ou posicione a agulha sobre um para aplicar filtros.</p>`;
+    else { const th = thumbs[c.media] || '';
+      h += `<p class="lib-note">Aplicando em: <b>${esc(media[c.media] ? media[c.media].name : 'clipe')}</b></p><div class="tcards">${Object.entries(FILTERS).map(([k,f]) => `<button class="tcard${(c.filter || 'none') === k ? ' on' : ''}" data-flt="${k}" style="background-image:url('${th}');background-size:auto 100%;background-position:0 0;filter:${f.css || 'none'}"></button>`).join('')}</div>`;
+      h = h.replace(/(<button class="tcard[^"]*" data-flt="(\w+)"[^>]*>)<\/button>/g, (m0, open, k) => `<div style="display:flex;flex-direction:column;gap:4px;align-items:stretch">${open}</button><span class="lib-note" style="text-align:center">${FILTERS[k].label}</span></div>`);
+      h += `<button class="btn ghost" data-act="adjust">Ajustes de cor…</button>`;
+    }
+  } else if (libTab === 'trans'){
+    const c = clipTarget();
+    if (!c) h += `<p class="lib-note">Selecione um clipe da faixa principal ou posicione a agulha sobre ele.</p>`;
+    else h += `<p class="lib-note">Transição de entrada de <b>${esc(media[c.media] ? media[c.media].name : 'clipe')}</b>. Clique para aplicar e ver a prévia.</p><div class="tcards">${Object.entries(TRANS).map(([k,l]) => `<button class="tcard${(c.trans || 'none') === k ? ' on' : ''}" data-tr2="${k}"><i>${TRANS_ICON[k]}</i>${l}</button>`).join('')}</div>`;
+  }
+  body.innerHTML = h;
+}
+$('#libTabs').addEventListener('click', e => { const b = e.target.closest('[data-lt]'); if (!b) return; libTab = b.dataset.lt; renderLib(); });
+$('#libIn').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return; toast('Importando…'); let n = 0;
+  for (const f of files){
+    try { const isA = f.type.startsWith('audio') || /\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name); const m = isA ? await loadAudio(f) : await loadVisual(f); saveMedia(m); n++; }
+    catch(err){ toast(`Não foi possível abrir “${f.name}”.`); }
+  }
+  if (n){ toast(n > 1 ? `${n} arquivos na biblioteca` : 'Arquivo na biblioteca'); $('#hint').hidden = true; renderLib(); }
+});
+function makeOverlay(m, start, layer){
+  return {id:nid('o'), media:m.id, start, in:0, dur:m.kind === 'image' ? 3 : m.dur, x:.5, y:.5, scale:.5, rot:0, opacity:1, blend:'source-over', volume:1, filter:'none', adj:{}, full:false, flip:false, radius:0, border:false, fade:false, layer};
+}
+function placeMedia(id, t, tgt){
+  const m = media[id]; if (!m) return; pause(); pushUndo(); $('#hint').hidden = true;
+  if (m.kind === 'audio'){ const a = {id:nid('a'), media:id, start:t, in:0, dur:m.dur, volume:1, fadeIn:0, fadeOut:0}; S.audios.push(a); sel = {type:'audio', id:a.id}; renderAll(); return toast('Áudio adicionado'); }
+  if (tgt && tgt.layer != null){ const o = makeOverlay(m, t, tgt.layer); S.overlays.push(o); sel = {type:'ov', id:o.id}; cur = clamp(t + .01, 0, total()); renderAll(); return toast(`Sobreposição na camada ${tgt.layer + 1}`); }
+  const c = newClip(m, m.kind === 'image' ? 3 : m.dur), idx = insertIndex(S.clips, t); S.clips.splice(idx, 0, c); sel = {type:'clip', id:c.id};
+  cur = segs().find(o => o.clip === c).start + .001; renderAll(); toast('Clipe adicionado');
+}
+$('#libBody').addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a){ const m = media[a.dataset.add]; placeMedia(a.dataset.add, m && m.kind === 'audio' ? cur : cur, null); return; }
+  const rm = e.target.closest('[data-rm]'); if (rm){ const id = rm.dataset.rm; if (inUse(id)) return toast('Essa mídia está na linha do tempo'); const m = media[id]; if (m && m.el && m.el.remove) m.el.remove(); delete media[id]; idb('media', 'readwrite', x => x.delete(id)).catch(() => {}); renderLib(); return toast('Removido da biblioteca'); }
+  if (e.target.closest('[data-lib="import"]')) return $('#libIn').click();
+  const tx = e.target.closest('[data-txt]'); if (tx) return addText(tx.dataset.txt);
+  const fl = e.target.closest('[data-flt]'); if (fl){ const c = visualTarget(); if (!c) return; pushUndo(); c.filter = fl.dataset.flt; renderLib(); return; }
+  const tr = e.target.closest('[data-tr2]'); if (tr){ const c = clipTarget(); if (!c) return; pushUndo(); c.trans = tr.dataset.tr2; renderTL(); renderLib(); if (c.trans !== 'none'){ const s = segs().find(o => o.clip === c); if (s){ cur = Math.max(s.start - .4, 0); setScroll(); updateTime(); play(); } } }
+});
+let libDrag = null;
+$('#libBody').addEventListener('pointerdown', e => {
+  const c = e.target.closest('[data-mid]'); if (!c || e.target.closest('button') || e.button !== 0) return;
+  e.preventDefault(); libDrag = {id:c.dataset.mid, x0:e.clientX, y0:e.clientY, started:false, card:c};
+});
+function overTL(e){ const r = tl.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+function libTarget(e){ const m = media[libDrag.id]; if (m && m.kind === 'audio') return {audio:true}; return dropTarget(e.clientY) || {main:true}; }
+document.addEventListener('pointermove', e => {
+  if (!libDrag) return;
+  if (!libDrag.started){ if (Math.hypot(e.clientX - libDrag.x0, e.clientY - libDrag.y0) < 5) return; libDrag.started = true; const g = libDrag.card.cloneNode(true); g.classList.add('lib-ghost'); document.body.appendChild(g); libDrag.ghost = g; }
+  libDrag.ghost.style.transform = `translate(${e.clientX + 10}px, ${e.clientY + 10}px)`;
+  markTarget(overTL(e) ? libTarget(e) : null);
+});
+document.addEventListener('pointerup', e => {
+  if (!libDrag) return; const d = libDrag; libDrag = null;
+  if (d.ghost) d.ghost.remove(); markTarget(null);
+  if (!d.started || !overTL(e)) return;
+  libDrag = d; const tgt = libTarget(e); libDrag = null;
+  placeMedia(d.id, snapT(Math.max(0, (e.clientX - inner.getBoundingClientRect().left - PAD)/pps)), tgt);
+});
+const INSP_TABS = {clip:['crop','speed','filter','adjust','trans','volume'], ov:['ovedit','filter','adjust','volume'], text:['edit'], audio:['volume']};
+const KIND_LABEL = {clip:'Clipe', ov:'Sobreposição', text:'Texto', audio:'Áudio'};
+function markInspTab(a){ $('#inspTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.it === a)); }
+function renderInspector(force){
+  if (!DESK) return;
+  const key = sel ? sel.type + ':' + sel.id : '';
+  if (key === inspKey && !force) return;
+  inspKey = key;
+  if (inlineClose){ closeInline(); if (inspKey !== key) return; }
+  const it = findSel(), tabs = $('#inspTabs'), title = $('#inspTitle');
+  if (!sel || !it){
+    title.innerHTML = `Projeto <span>${fmt(total())} · ${S.clips.length} clipe${S.clips.length === 1 ? '' : 's'}</span>`; tabs.hidden = true;
+    openRatio();
+    $('#inspBody').insertAdjacentHTML('beforeend', `<div class="field"><span class="lbl">Atalhos</span><p class="lib-note">Espaço reproduz · Ctrl+B ou S divide · Delete exclui · Ctrl+D duplica · Ctrl+Z desfaz · Ctrl+Shift+Z refaz · roda do mouse navega · Ctrl+roda dá zoom</p></div><div class="field"><span class="lbl">Dica</span><p class="lib-note">Clique em qualquer item da linha do tempo para editar as propriedades dele aqui.</p></div>`);
+    return;
+  }
+  const m = it.media ? media[it.media] : null;
+  title.innerHTML = `${KIND_LABEL[sel.type]} <span>${esc(m ? m.name : (it.text || ''))}</span>`;
+  const defs = TOOLS[sel.type].filter(d => (INSP_TABS[sel.type] || []).includes(d[0]) && (!d[3] || d[3](it)));
+  const order = INSP_TABS[sel.type]; defs.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
+  tabs.hidden = defs.length < 2;
+  tabs.innerHTML = defs.map(([a, label]) => `<button data-it="${a}">${a === 'crop' ? 'Básico' : label}</button>`).join('');
+  if (defs.length) act(defs[0][0]); else $('#inspBody').innerHTML = '';
+}
+$('#inspTabs').addEventListener('click', e => { const b = e.target.closest('[data-it]'); if (b) act(b.dataset.it); });
+const deskMQ = matchMedia('(min-width:1100px)');
+function applyDesk(){
+  DESK = deskMQ.matches; document.body.classList.toggle('desk', DESK);
+  if (!DESK) closeInline();
+  inspKey = null; tl.scrollLeft = 0; renderAll(); setTimeout(() => { fitCanvas(); renderTL(); }, 0);
+}
+deskMQ.addEventListener ? deskMQ.addEventListener('change', applyDesk) : deskMQ.addListener(applyDesk);
+DESK = deskMQ.matches; document.body.classList.toggle('desk', DESK);
 
 updPlay(); applyRatio(); renderAll();
 (async () => {

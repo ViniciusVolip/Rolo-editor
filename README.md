@@ -6,6 +6,13 @@ Editor de vídeo que roda no navegador e pode ser **instalado como app** no comp
 
 ## Recursos
 
+**Versão desktop (tela a partir de 1100 px)**
+- Layout de editor profissional: biblioteca de mídia à esquerda, prévia no centro, painel de propriedades à direita e linha do tempo com faixas nomeadas embaixo
+- Biblioteca com abas Mídia, Áudio, Texto, Filtros e Transições; arraste da biblioteca para a faixa Principal, uma Camada ou a faixa de Áudio
+- Painel de propriedades com abas (Básico, Velocidade, Filtros, Ajustes, Transição, Volume) para o item selecionado
+- Agulha móvel: clique ou arraste na régua para navegar, e a linha do tempo acompanha a reprodução
+- Atalhos: Ctrl+B divide, Ctrl+D duplica, Delete exclui, Espaço reproduz
+
 **Montagem**
 - Linha do tempo com vários clipes de vídeo e foto, agulha central e zoom
 - Cortar (alças no início e no fim), dividir, excluir trechos, duplicar e reordenar
