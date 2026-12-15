@@ -11,6 +11,10 @@ Editor de vídeo que roda no navegador e pode ser **instalado como app** no comp
 - Biblioteca com abas Mídia, Áudio, Texto, Filtros e Transições; arraste da biblioteca para a faixa Principal, uma Camada ou a faixa de Áudio
 - Painel de propriedades com abas (Básico, Velocidade, Filtros, Ajustes, Transição, Volume) para o item selecionado
 - Agulha móvel: clique ou arraste na régua para navegar, e a linha do tempo acompanha a reprodução
+- Faixas no padrão profissional (V1, V2…, T1, A1) com botões de travar, ocultar e silenciar
+- Ferramentas Seleção (V), Lâmina (C) para cortar clicando no item e Mão (H) para navegar
+- Tempo no formato 00:00:00:00 (30 quadros por segundo) e medidor de áudio estéreo
+- Temas Escuro, Mais escuro e Claro
 - Atalhos: Ctrl+B divide, Ctrl+D duplica, Delete exclui, Espaço reproduz
 
 **Montagem**
